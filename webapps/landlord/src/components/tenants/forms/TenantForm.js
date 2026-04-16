@@ -34,6 +34,8 @@ const validationSchema = Yup.object().shape({
     is: 'true',
     then: Yup.string()
   }),
+  region: Yup.string(),
+  phone: Yup.string(),
   contacts: Yup.array().of(
     Yup.object().shape({
       contact: Yup.string().required(),
@@ -63,6 +65,8 @@ const initValues = (tenant) => {
     ein: tenant?.siret || '',
     dos: tenant?.rcs || '',
     capital: tenant?.capital || '',
+    region: tenant?.region || '',
+    phone: tenant?.phone || '',
     contacts: tenant?.contacts?.length
       ? tenant.contacts.map(({ contact, email, phone, phone1, phone2 }) => ({
           contact,
@@ -112,6 +116,8 @@ const TenantForm = observer(({ readOnly, onSubmit }) => {
       city: tenant.address.city,
       state: tenant.address.state,
       country: tenant.address.country,
+      region: tenant.region || '',
+      phone: tenant.phone || '',
       contacts: tenant.contacts
         .filter(({ contact }) => !!contact)
         .map(({ contact, email, phone1, phone2 }) => {
@@ -186,6 +192,16 @@ const TenantForm = observer(({ readOnly, onSubmit }) => {
                   />
                 </>
               )}
+              <TextField
+                label={t('Region')}
+                name="region"
+                disabled={readOnly}
+              />
+              <TextField
+                label={t('Phone')}
+                name="phone"
+                disabled={readOnly}
+              />
             </Section>
             <Section label={t('Address')}>
               <AddressField disabled={readOnly} />
